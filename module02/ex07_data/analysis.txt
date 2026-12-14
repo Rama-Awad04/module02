@@ -1,0 +1,41 @@
+CLEANING DONE
+- Duplicates removed: 7 records (IDs 1039, 1062, 1063, 1064, 1065, 1066, 1067). 68 raw records -> 61 unique clients. Each suspected duplicate was checked using client name, planet, last order, revenue, and status. Contact details were also compared where available. For IDs 1039 and 1068, all client details matched except that 1039 had no contact email, while 1068 had a valid email, so 1068 was kept.
+    1066 removed, 1016 kept (Gallery Sirius, Ursa Minor Beta, 7418-01-04, 2,711.62, inactive)
+    1062 removed, 1040 kept (Lights Celestial, Santraginus V, 7418-04-27, 2,693.98, inactive)
+    1063 removed, 1028 kept (Bazaar Comet, Ursa Minor Beta, 7418-09-06, 7,018.03, active)
+    1064 removed, 1056 kept (Boutique Stellar, Han Wavel, 7418-01-22, 15,270.87, active)
+    1065 removed, 1045 kept (Lights Arcturus, Vogsphere, 7418-05-18, 80,642.40, active)
+    1067 removed, 1008 kept (Lights Orion, Betelgeuse V, 7418-06-27, 80,896.51, active)
+    1039 removed, 1068 kept (Workshop Vega, Santraginus V, 7418-06-03, 12,766.57, active; 1068 was kept because it has a contact email and 1039 has none)
+  In every other pair the lower ID was kept; no data was merged between records.
+- Dates: all 68 last_order values converted to YYYY-MM-DD. Raw formats found: DD.MM.YY (21, 2-digit year read as 74YY), DD/MM/YYYY (17), YYYY-MM-DD (14), 'Month DD, YYYY' (16).
+- Amounts: 33 raw values contained spaces as thousands separators, a euro sign, the text 'EUR' or a decimal comma; these were converted to plain numbers with 2 decimals (e.g. '52 794,26 €' -> 52794.26, 'EUR 7420' -> 7420.00). The amounts themselves were not changed.
+- Status: 51 values standardised to exactly 'active' or 'inactive' (active/actif/yes -> active; inactive/inactif/no -> inactive), regardless of upper/lower case.
+- Planets: 52 values standardised to 6 names: Betelgeuse V (also 'Bételgeuse V', 'betelgeuse 5'), Ursa Minor Beta (also 'Ursa Minor β', 'UMB'), Santraginus V (also 'santraginus 5'), Han Wavel (also 'Han-Wavel'), Vogsphere (also 'Vogsphère'), Magrathea (also 'magrathéa').
+- Client names: leading/trailing spaces trimmed in 11 names. Columns and column order are identical to the original file.
+- Important decision - false duplicate kept: IDs 1001 and 1061 are both named 'House Stellar' but are different clients (Betelgeuse V vs Han Wavel, different contact email, different last order 7418-07-02 vs 7418-06-11, different revenue 7,061.63 vs 7,420.00). Both were kept.
+- Important decision - blank revenue: 8 clients have an empty revenue_last_year (IDs 1002, 1003, 1013, 1014, 1017, 1022, 1023, 1054). The values were NOT invented, so they stay empty in clean_clients.csv. All 8 last ordered in 7417 or earlier, so they count as 0 in every total (this does not change any figure).
+- Important decision - 'yes'/'no' statuses: 'yes' was read as active and 'no' as inactive. Dates written with slashes were read as DD/MM/YYYY; this is confirmed by the duplicate pairs (e.g. 06/09/7418 = 7418-09-06) and by values such as 19/05/7418 and 22/07/7418.
+- 'Last year' = 7418 (current year 7419). Total revenue 7418 after cleaning: 1,059,764.79.
+
+ACTIVE CLIENTS TO FOLLOW UP
+
+| id | Client | Planet |
+|----|--------|--------|
+| 1002 | Space Zenith | Betelgeuse V |
+| 1003 | Studio Zenith | Betelgeuse V |
+| 1007 | Gallery Arcturus | Betelgeuse V |
+| 1013 | Studio Celestial | Betelgeuse V |
+| 1017 | Decor Nebula | Ursa Minor Beta |
+| 1020 | Studio Quasar | Ursa Minor Beta |
+| 1022 | Space Comet | Ursa Minor Beta |
+| 1023 | Counter Zenith | Ursa Minor Beta |
+| 1053 | Workshop Eclipse | Han Wavel |
+| 1054 | Boutique of the North | Han Wavel |
+
+Rule used: status = active AND last_order earlier than 7418-01-01 (no order at all during 7418). Result: 10 of 49 active clients.
+
+RECOMMENDATIONS FOR MAREK
+1. Protect the top 10 active clients before and during the move. They generated 608,870.01, i.e. 57.5% of the 1,059,764.79 total, and the top 5 alone (Decor Arcturus, Lights Orion, Lights Arcturus, Bazaar Eclipse, Decor Zenith) are 392,945.12 or 37.1%. Chart 3 (third_chart.png) shows why this matters now: 9 of these 10 clients (573,017.41) last ordered before 7418-07-01, so a lot of revenue depends on clients who have been quiet for months. Marek should have a personal contact plan for each of them before the move date.
+2. Call the 10 active clients with no order in 7418 (table above) and confirm whether they are still buying. They are 20.4% of the 49 active clients and produced no revenue in 7418 (3 show 0.00, 7 have no figure). Start with the 4 whose last order was most recent (IDs 1007, 1017, 1020, 1022, all last ordering between 7417-10-07 and 7417-11-05) because they are the easiest to reactivate; if the rest do not answer, consider changing their status to inactive.
+3. Run a win-back effort on the inactive clients that still bought in 7418. 10 inactive clients generated 146,923.53 (13.9% of total revenue). The three biggest are Decor Orion (id 1033, Magrathea, 46,638.44); Bazaar Pulsar (id 1052, Han Wavel, 26,815.06); Bazaar Andromeda (id 1012, Betelgeuse V, 22,176.37), together 95,629.87. All three ordered in 7418, so they are recent contacts and a better target than clients who stopped ordering years ago.
